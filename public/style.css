@@ -1,0 +1,55 @@
+/* Loopschema – opmaak */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a15);--ink:light-dark(#14201a,#e9efe9);--felt:light-dark(#0f5a3a,#0b3f29);--felt2:light-dark(#e6f1eb,#16271f);--line:light-dark(#d3ddd7,#2a3b32);--red:light-dark(#c0182d,#ff6b78);--mut:light-dark(#55635b,#a5b3aa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+pre,.scroll{overflow-x:auto}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.noprint{display:none!important}body{background:#fff;color:#000}.card{break-inside:avoid}section.pb{break-before:page}}
+header{background:var(--felt);color:#fff;padding:28px 0 30px}
+header h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+header p{margin:10px 0 0;max-width:64ch;opacity:.9}
+.suits{color:#fff;letter-spacing:.3em;font-size:20px;margin-bottom:8px}.suits b{color:#ff8a95;font-weight:400}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:24px;background:rgba(255,255,255,.08);padding:16px;border-radius:10px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+input,select,textarea{background:#fff;color:#14201a;border:1px solid #b9c8bf;border-radius:7px;padding:9px 10px;min-height:44px;width:100%}
+textarea{min-height:44px;resize:vertical}
+.wide{grid-column:1/-1}
+.hint{font-weight:400;opacity:.85;font-size:13px}
+.sum{background:var(--felt2);border-bottom:1px solid var(--line)}
+.sum .wrap{display:flex;flex-wrap:wrap;gap:10px 34px;padding-top:18px;padding-bottom:18px;align-items:baseline}
+.stat b{display:block;font-size:30px;font-weight:800;line-height:1}
+.stat span{font-size:13px;color:var(--mut)}
+.notes{margin:0;padding:0 0 0 18px;flex-basis:100%;font-size:15px}
+.sum #curve{padding-bottom:18px}#curve h3{font-size:18px;margin-bottom:8px}
+.cv{display:grid;gap:3px;max-width:620px}.cv div{display:grid;grid-template-columns:2.2em 1fr 2.6em;gap:8px;align-items:center;font-size:13px}
+.cv i{display:block;height:12px;background:var(--felt);border-radius:3px}.cv em{font-style:normal;color:var(--mut)}.cv .on{font-weight:800}.cv .on i{background:var(--red)}
+.hint2{font-size:13px;color:var(--mut);margin:8px 0 0}
+.ok{color:var(--felt);font-weight:600}.bad{color:var(--red);font-weight:600}
+nav.scroll{display:flex;gap:8px;padding:14px 0;white-space:nowrap}
+nav a,.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);color:var(--ink);text-decoration:none;background:var(--bg);cursor:pointer;font-weight:600;font-size:15px}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+@media(min-width:900px){nav.bar{position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}}
+main section{padding:30px 0 10px}
+main h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin-bottom:6px}
+.lead{color:var(--mut);margin:0 0 16px;max-width:70ch}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+.ov td{white-space:nowrap}
+.ov td b{font-weight:800}
+.ov small,.c small{display:block;color:var(--mut);font-size:13px}
+.ov td.r{background:var(--felt2)}
+.rest,.mv{color:var(--red);font-weight:600}.stay{color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.card h3{background:var(--felt);color:#fff;font-size:22px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card h3 span{font-size:14px;font-weight:400;opacity:.9;text-align:right}
+.card table{font-size:14px}.card th,.card td{padding:6px 10px}
+footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
+.navrij{display:flex;gap:8px;padding:12px 20px}
+#cmsg{align-self:center;font-size:14px;color:var(--mut)}

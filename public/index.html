@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bridge loopschema's</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="suits">♠ <b>♥</b> <b>♦</b> ♣</div>
+<h1>Loopschema voor je bridgedrive</h1>
+<p>Vul het aantal paren in en je krijgt meteen een compleet schema. Vaste paren blijven de hele avond zitten, en de spellen blijven zoveel mogelijk op tafel liggen.</p>
+<form id="f" class="noprint">
+<label>Aantal paren<input id="pairs" type="number" min="4" max="40" value="14" inputmode="numeric"></label>
+<label>Spelvorm<select id="mode"><option value="auto">Automatisch</option><option value="mitchell">Mitchell (NZ blijft zitten)</option><option value="howell">Howell (iedereen schuift)</option></select></label>
+<label>Spellen per ronde<input id="bpr" type="number" min="1" max="8" value="3" inputmode="numeric"></label>
+<label>Aantal rondes<input id="rounds" type="number" min="0" max="39" value="0" inputmode="numeric"><span class="hint">0 = zoveel als mogelijk</span></label>
+<label>Vaste paren<input id="stat" type="number" min="0" max="20" value="2" inputmode="numeric"><span class="hint">blijven de hele avond zitten</span></label>
+<label>Extra kopieën<input id="extra" type="number" min="0" max="60" value="0" inputmode="numeric"><span class="hint">aantal sets dat je dubbel maakt</span></label>
+<label>Spellen<select id="boards"><option value="rotate">Rondgaan tussen tafels</option><option value="copy">Gekopieerd (alle tafels gelijk)</option></select></label>
+<label>Starttijd<input id="start" type="time" value="19:30"></label>
+<label>Minuten per spel<input id="mins" type="number" min="4" max="12" step="0.5" value="7.5" inputmode="decimal"></label>
+<label class="wide">Namen van de paren <span class="hint">(optioneel, één paar per regel, in volgorde van paarnummer)</span><textarea id="names" rows="2" placeholder="Jansen – De Vries&#10;Bakker – Smit"></textarea></label>
+</form>
+</div>
+</header>
+
+<div class="sum"><div class="wrap" id="sum"></div><div class="wrap" id="curve"></div></div>
+<nav class="bar noprint"><div class="wrap scroll navrij">
+<a href="#overzicht">Rondeoverzicht</a><a href="#tafels">Tafelkaarten</a><a href="#paren">Gidsbriefjes per paar</a>
+<button class="btn" id="copy" type="button">Kopieer overzicht</button>
+<span id="cmsg"></span>
+</div></nav>
+
+<main class="wrap">
+<section id="overzicht"><h2>Rondeoverzicht</h2><p class="lead" id="ovlead"></p><div class="scroll"><table class="ov" id="ov"></table></div></section>
+<section id="tafels" class="pb"><h2>Tafelkaarten</h2><p class="lead">Leg op elke tafel de bijbehorende kaart. Na elke ronde staat erop waar de spellen naartoe moeten.</p><div class="cards" id="tc"></div></section>
+<section id="paren" class="pb"><h2>Gidsbriefjes per paar</h2><p class="lead">Geef elk paar zijn eigen briefje: per ronde de tafel, de windrichting, de tegenstander en de spellen.</p><div class="cards" id="pc"></div></section>
+</main>
+<footer class="wrap noprint">Printen: kies Afdrukken in je browser (Ctrl/Cmd + P). Tafelkaarten en gidsbriefjes beginnen elk op een nieuwe pagina.</footer>
+<script src="/lib/loopschema.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

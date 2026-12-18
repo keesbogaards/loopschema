@@ -1,0 +1,21 @@
+{
+  "name": "loopschema",
+  "version": "1.0.0",
+  "description": "Loopschema's voor bridgedrives: Mitchell en Howell met vaste paren, spellen die zoveel mogelijk blijven liggen en extra kopieën van sets (Fastify)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "keywords": ["bridge", "loopschema", "mitchell", "howell"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "fastify": "^5.12.8"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "private": true
+}
