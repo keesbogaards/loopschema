@@ -97,6 +97,23 @@
     });
     $('ov').innerHTML = ov + '</tbody>';
 
+    // Rondeoverzicht voor smalle schermen: een kaartje per ronde
+    $('ovm').innerHTML = s.rondes.map((rij, i) => {
+      const regels = tafels.map((t) => {
+        const g = rij.find((x) => x.tafel === t);
+        return g.rust
+          ? `<li><b>Tafel ${t}</b><span class="rest">${esc(lab(g.ns))} rust</span><small>${bd(g.set)}</small></li>`
+          : `<li><b>Tafel ${t}</b><span>${esc(lab(g.ns))} – ${esc(lab(g.ow))}</span><small>${bdc(g)}</small></li>`;
+      });
+      if (rustKolom) {
+        const g = rij.find((x) => x.tafel == null);
+        const fantoom = 'P' + (s.paarVolgorde.length + 1);
+        regels.push(`<li><b>Rust</b><span class="rest">${esc(lab(g.ns === fantoom ? g.ow : g.ns))}</span><small></small></li>`);
+      }
+      if (s.bijleg && s.bijleg[i].length) regels.push(`<li><b>Niet in spel</b><span></span><small>${s.bijleg[i].map(bd).join('<br>')}</small></li>`);
+      return `<div class="rcard"><h4>Ronde ${i + 1}<span>${hm(tijden[i])}</span></h4><ul>${regels.join('')}</ul></div>`;
+    }).join('');
+
     // Tafelkaarten
     $('tc').innerHTML = tafels.map((t) => {
       const hier = [...vp].filter(([, x]) => x === t).map(([p]) => esc(lab(p)) + ' blijft hier zitten').join('');

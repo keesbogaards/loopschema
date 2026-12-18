@@ -53,3 +53,30 @@ th{font-size:13px;color:var(--mut);font-weight:600}
 footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
 .navrij{display:flex;gap:8px;padding:12px 20px}
 #cmsg{align-self:center;font-size:14px;color:var(--mut)}
+
+/* Telefoon */
+.sum #curve{display:block}
+nav a,.btn{flex:none;white-space:nowrap}
+.rm{display:none}
+.rcard{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.rcard h4{margin:0;background:var(--felt);color:#fff;padding:10px 14px;font-size:18px;display:flex;justify-content:space-between}
+.rcard ul{list-style:none;margin:0;padding:0}
+.rcard li{display:grid;grid-template-columns:4.6em 1fr auto;gap:8px;padding:8px 14px;border-top:1px solid var(--line);font-size:15px;align-items:baseline}
+.rcard li:first-child{border-top:0}
+.rcard li small{color:var(--mut);font-size:13px;text-align:right}
+@media(max-width:700px){
+  .wrap{padding:0 14px}
+  header{padding:20px 0 22px}
+  form{padding:12px;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sum .wrap{gap:8px 22px}
+  .stat b{font-size:24px}
+  #ovwrap{display:none}
+  .rm{display:grid;gap:12px}
+  .cards{gap:12px}
+  .card h3{font-size:19px;padding:10px 12px}
+  .card table{font-size:13px}
+  .card th,.card td{padding:6px 5px}
+  .card th:first-child,.card td:first-child{padding-left:10px}
+  .cv{gap:2px}
+}
+@media print{#ovwrap{display:block!important}.rm{display:none!important}}
