@@ -71,3 +71,39 @@ test('gekopieerde spellen verplaatsen nooit', () => {
   assert.equal(s.verplaatsingen, 0);
   assert.ok(s.rondes.flat().every((g) => g.daarna == null));
 });
+
+test('vaste sets met lenende tafels: 16 paren, 8 tafels, 6 sets', () => {
+  const s = maakSchema({ paren: 16, spelvorm: 'lenen', sets: 6, spellenPerRonde: 4 });
+  assert.equal(s.spelvorm, 'Vaste sets');
+  assert.equal(s.tafels, 8);
+  assert.equal(s.rondes.length, 6);
+  assert.equal(s.aantalSpellen, 24);
+  assert.ok(s.gecontroleerd);
+  // tafel 3 t/m 8 houden hun eigen set
+  for (let t = 3; t <= 8; t++) {
+    const sets = new Set(s.rondes.map((rij) => rij.find((g) => g.tafel === t).set));
+    assert.equal(sets.size, 1, `tafel ${t}`);
+  }
+  // elke ronde lenen tafel 1 en 2 een set van een andere tafel, en die tafel weet het
+  for (const rij of s.rondes) {
+    for (const t of [1, 2]) {
+      const g = rij.find((x) => x.tafel === t);
+      const eigenaar = rij.find((x) => x.tafel === g.deeltMet);
+      assert.equal(eigenaar.set, g.set);
+      assert.equal(eigenaar.deeltMet, t);
+    }
+  }
+  // elk paar speelt alle 6 sets precies één keer
+  for (const p of s.paarVolgorde) {
+    const sets = s.rondes.map((rij) => rij.find((g) => g.ns === p || g.ow === p).set);
+    assert.equal(new Set(sets).size, 6, p);
+  }
+});
+
+test('vaste sets: ook andere aantallen geven een geldig schema', () => {
+  for (const [paren, sets] of [[12, 5], [14, 6], [15, 6], [18, 8], [20, 8], [24, 10]]) {
+    const s = maakSchema({ paren, spelvorm: 'lenen', sets });
+    assert.ok(s.gecontroleerd, `${paren} paren, ${sets} sets`);
+    assert.ok(s.rondes.length >= 1);
+  }
+});

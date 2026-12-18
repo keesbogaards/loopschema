@@ -19,9 +19,9 @@
   const lab = L.label;
   const nm = (p) => namen[s.paarVolgorde.indexOf(p)] || '';
   const bd = (set) => L.spellen(set, s.spellenPerRonde);
-  const bdc = (g) => bd(g.set) + (g.kopie ? ' ' + g.kopie : '');
+  const bdc = (g) => bd(g.set) + (g.kopie ? ' ' + g.kopie : '') + (g.deeltMet ? ` <small class="deel">deelt met tafel ${g.deeltMet}</small>` : '');
   const naar = (g, i) => {
-    if (g.daarna == null) return i < s.rondes.length - 1 && !s.gekopieerd ? '<span class="stay">niet meer nodig</span>' : '—';
+    if (g.daarna == null) return i < s.rondes.length - 1 && !s.gekopieerd && s.spelvorm !== 'Vaste sets' ? '<span class="stay">niet meer nodig</span>' : '—';
     if (g.daarna === 'blijft') return '<span class="stay">blijven liggen</span>';
     const t = g.daarna === 'bijleg' ? 'bijlegtafel' : 'tafel ' + g.daarna;
     const later = g.daarnaRonde > i + 2 ? ` <small>(voor ronde ${g.daarnaRonde})</small>` : '';
@@ -34,6 +34,7 @@
       spelvorm: $('mode').value,
       spellenPerRonde: getal('bpr', 1, 8, 3),
       rondes: getal('rounds', 0, 39, 0),
+      sets: getal('sets', 0, 20, 0),
       spellen: $('boards').value === 'copy' ? 'gekopieerd' : 'rondgaan',
       vasteParen: getal('stat', 0, 20, 2),
       extraKopieen: getal('extra', 0, 60, 0),
@@ -71,7 +72,7 @@
     }
 
     $('ovlead').textContent = (vp.size ? 'Vaste paren blijven aan hun eigen tafel zitten. ' : '') +
-      (s.gekopieerd ? 'Alle tafels spelen per ronde dezelfde spellen, dus er gaan geen spellen rond. ' : 'De spellen blijven zoveel mogelijk op tafel liggen; de andere paren lopen naar de spellen toe. ') +
+      (s.spelvorm === 'Vaste sets' ? 'De spellen blijven de hele avond op hun tafel liggen; de paren lopen naar de spellen toe. ' : s.gekopieerd ? 'Alle tafels spelen per ronde dezelfde spellen, dus er gaan geen spellen rond. ' : 'De spellen blijven zoveel mogelijk op tafel liggen; de andere paren lopen naar de spellen toe. ') +
       'Iedereen kijkt op zijn gidsbriefje waar hij de volgende ronde zit.';
 
     // Rondeoverzicht
@@ -116,7 +117,8 @@
 
     // Tafelkaarten
     $('tc').innerHTML = tafels.map((t) => {
-      const hier = [...vp].filter(([, x]) => x === t).map(([p]) => esc(lab(p)) + ' blijft hier zitten').join('');
+      const hier = [...vp].filter(([, x]) => x === t).map(([p]) => esc(lab(p)) + ' blijft hier zitten').join('') +
+        (s.lenendeTafels && t <= s.lenendeTafels ? `${vp.size ? '<br>' : ''}leent elke ronde een set` : '');
       const rijen = s.rondes.map((rij, i) => {
         const g = rij.find((x) => x.tafel === t);
         const ns = g.rust && s.spelvorm === 'Howell' ? '—' : lab(g.ns);

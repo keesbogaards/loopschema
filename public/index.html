@@ -15,7 +15,8 @@
 <p>Vul het aantal paren in en je krijgt meteen een compleet schema. Vaste paren blijven de hele avond zitten, en de spellen blijven zoveel mogelijk op tafel liggen.</p>
 <form id="f" class="noprint">
 <label>Aantal paren<input id="pairs" type="number" min="4" max="40" value="14" inputmode="numeric"></label>
-<label>Spelvorm<select id="mode"><option value="auto">Automatisch</option><option value="mitchell">Mitchell (NZ blijft zitten)</option><option value="howell">Howell (iedereen schuift)</option></select></label>
+<label>Spelvorm<select id="mode"><option value="auto">Automatisch</option><option value="mitchell">Mitchell (NZ blijft zitten)</option><option value="howell">Howell (iedereen schuift)</option><option value="lenen">Vaste sets per tafel (lenen)</option></select></label>
+<label>Aantal sets<input id="sets" type="number" min="0" max="20" value="0" inputmode="numeric"><span class="hint">bij vaste sets; 0 = één per tafel</span></label>
 <label>Spellen per ronde<input id="bpr" type="number" min="1" max="8" value="3" inputmode="numeric"></label>
 <label>Aantal rondes<input id="rounds" type="number" min="0" max="39" value="0" inputmode="numeric"><span class="hint">0 = zoveel als mogelijk</span></label>
 <label>Vaste paren<input id="stat" type="number" min="0" max="20" value="2" inputmode="numeric"><span class="hint">blijven de hele avond zitten</span></label>
@@ -41,6 +42,7 @@
 <section id="paren" class="pb"><h2>Gidsbriefjes per paar</h2><p class="lead">Geef elk paar zijn eigen briefje: per ronde de tafel, de windrichting, de tegenstander en de spellen.</p><div class="cards" id="pc"></div></section>
 </main>
 <footer class="wrap noprint">Printen: kies Afdrukken in je browser (Ctrl/Cmd + P). Tafelkaarten en gidsbriefjes beginnen elk op een nieuwe pagina.</footer>
+<script src="/lib/leendata.js"></script>
 <script src="/lib/loopschema.js"></script>
 <script src="app.js"></script>
 </body>

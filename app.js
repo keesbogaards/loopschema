@@ -37,7 +37,8 @@ async function maakApp(opties = {}) {
     additionalProperties: false,
     properties: {
       paren: { type: 'integer', minimum: 4, maximum: 40 },
-      spelvorm: { type: 'string', enum: ['auto', 'mitchell', 'howell'], default: 'auto' },
+      spelvorm: { type: 'string', enum: ['auto', 'mitchell', 'howell', 'lenen'], default: 'auto' },
+      sets: { type: 'integer', minimum: 0, maximum: 20, default: 0 },
       spellenPerRonde: { type: 'integer', minimum: 1, maximum: 8, default: 3 },
       rondes: { type: 'integer', minimum: 0, maximum: 39, default: 0 },
       spellen: { type: 'string', enum: ['rondgaan', 'gekopieerd'], default: 'rondgaan' },

@@ -80,3 +80,5 @@ nav a,.btn{flex:none;white-space:nowrap}
   .cv{gap:2px}
 }
 @media print{#ovwrap{display:block!important}.rm{display:none!important}}
+
+.ov small.deel,.card small.deel,.rcard small.deel{display:block;color:var(--red);font-size:12px}
